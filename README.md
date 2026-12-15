@@ -25,7 +25,7 @@ The HTML pages are built from the Figma frames (same text, colours, spacing and 
 - `assets/images/`: photos (JPEG) and logos (SVG, exported from Figma)
 - `assets/fonts/`: Lato 2.0 and Poppins (both SIL Open Font License); Lato SemiBold isn't on Google Fonts, so the fonts are bundled
 
-To view, open an HTML file in a browser. If you open it straight from disk, keep the whole repo folder together so the `../assets` paths resolve. **Print / Save as PDF** gives one design page per sheet: 16:9 for V1, A4 for V2 and V3. In Chrome, turn on *Background graphics* in the print dialog.
+To view, open `index.html` (tabs for V1, V2, V3) or any version's HTML file in a browser. If you open it straight from disk, keep the whole repo folder together so the `../assets` paths resolve. **Print / Save as PDF** gives one design page per sheet: 16:9 for V1, A4 for V2 and V3. In Chrome, turn on *Background graphics* in the print dialog.
 
 ## V1: 16:9
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEGESE brochure preview</title>
+<meta name="claude:search" content="A preview of three design versions of a two-page brochure titled Digitizing Road Infrastructure. Tabs switch between a 16:9 version and two A4 versions, each showing the front and back pages scaled to the window. It looks like a print proof viewer with a navy bar and white pages on a grey ground.">
+<style>
+  @font-face { font-family: "Lato"; font-weight: 400; src: url("assets/fonts/lato-regular.woff2") format("woff2"); }
+  @font-face { font-family: "Lato"; font-weight: 700; src: url("assets/fonts/lato-bold.woff2") format("woff2"); }
+  :root { color-scheme: light dark; --bar: #004969; --ground: light-dark(#e9ecee, #1b1f22); }
+  :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: var(--ground); font: 16px/1.4 "Lato", system-ui, sans-serif; }
+  header { background: var(--bar); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 16px; }
+  h1 { margin: 0; font-size: 17px; font-weight: 700; margin-right: auto; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a { min-height: 44px; display: inline-flex; flex-direction: column; justify-content: center; padding: 4px 14px; border-radius: 6px; color: #b3e2f7; text-decoration: none; font-size: 15px; line-height: 1.15; border: 1px solid transparent; }
+  nav a small { font-size: 12px; opacity: .85; }
+  nav a:hover { background: rgba(255,255,255,.08); }
+  nav a[aria-current=page] { background: #fff; color: var(--bar); font-weight: 700; }
+  nav a:focus-visible { outline: 2px solid #b3e2f7; outline-offset: 2px; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; background: #e9ecee; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Digitizing Road Infrastructure</h1>
+  <nav id="tabs">
+    <a href="#v1" data-v="v1">V1 <small>16:9</small></a>
+    <a href="#v2" data-v="v2">V2 <small>A4 showcase</small></a>
+    <a href="#v3" data-v="v3">V3 <small>A4</small></a>
+  </nav>
+</header>
+<iframe id="frame" title="Brochure preview"></iframe>
+<script>
+{
+  const src = { v1: "V1/DEGESE-Brochure-V1.html", v2: "V2/DEGESE-Brochure-V2.html", v3: "V3/DEGESE-Brochure-V3.html" };
+  const frame = document.getElementById("frame");
+  const show = () => {
+    const v = src[location.hash.slice(1)] ? location.hash.slice(1) : "v1";
+    if (frame.getAttribute("src") !== src[v]) frame.setAttribute("src", src[v]);
+    document.querySelectorAll("#tabs a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  };
+  window.addEventListener("hashchange", show);
+  show();
+}
+</script>
+</body>
+</html>
