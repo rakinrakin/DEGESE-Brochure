@@ -1,0 +1,126 @@
+/* DEGESE brochure – shared styles for V1, V2, V3 HTML versions.
+   Page content is laid out in the design's own units (1 CSS px = 1 Figma px)
+   and scaled to the window by brochure.js. */
+
+/* ---------- Fonts (Lato 2.0 and Poppins, SIL Open Font License) ---------- */
+@font-face { font-family: "Lato"; font-weight: 400; font-style: normal; font-display: block; src: url("fonts/lato-regular.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-style: italic; font-display: block; src: url("fonts/lato-italic.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 600; font-style: normal; font-display: block; src: url("fonts/lato-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; font-style: normal; font-display: block; src: url("fonts/lato-bold.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; font-style: normal; font-display: block; src: url("fonts/lato-black.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: block; src: url("fonts/poppins-semibold.woff2") format("woff2"); }
+
+/* ---------- Tokens ---------- */
+:root {
+  --blue: #007aaf;
+  --blue-mid: #005f89;
+  --navy: #004969;
+  --ink: #2f2f2f;
+  --ice: #b3e2f7;
+  --rule: #d9e3e8;
+  --dark: #212b36;
+  --viewer-bg: #e9ecee;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--viewer-bg);
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+p { margin: 0; }
+img { display: block; }
+
+/* ---------- Viewer ---------- */
+.viewer { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 32px 0 48px; }
+.viewer-label { font: 600 13px/1.2 "Lato", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5b6770; }
+.sheet { position: relative; box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.10); }
+.page { position: relative; overflow: hidden; background: #fff; transform-origin: 0 0; }
+.page--wide { width: 1920px; height: 1080px; }
+.page--a4 { width: 595px; height: 842px; }
+
+/* ---------- Generic helpers ---------- */
+.abs { position: absolute; }
+.cover { width: 100%; height: 100%; object-fit: cover; }
+.svg-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- Partner logos (two sizes: --lg for 16:9, --sm for A4) ---------- */
+.logo { position: relative; flex: none; }
+.logo--lg { width: 124px; height: 36px; }
+.logo--sm { width: 112px; height: 30px; }
+
+/* SELISE (only the visible group of the Figma logo frame is used) */
+.logo-selise { position: relative; flex: none; overflow: hidden; }
+.logo-selise img { position: absolute; }
+
+/* KLAX AI */
+.klax { position: absolute; left: 0; width: 100%; display: flex; align-items: center; }
+.klax__divider { position: relative; width: 0; display: flex; align-items: center; justify-content: center; }
+.klax__divider img { transform: rotate(90deg); flex: none; }
+.klax__tag { font-family: "Poppins", sans-serif; font-weight: 600; color: #000; }
+.logo--lg .klax { top: 9.88px; height: 16.233px; gap: 5.411px; }
+.logo--lg .klax__mark { width: 52.305px; height: 16.233px; }
+.logo--lg .klax__divider { height: 5.862px; }
+.logo--lg .klax__divider img { width: 5.862px; height: .451px; }
+.logo--lg .klax__tag { width: 60.873px; font-size: 6.313px; line-height: 7.215px; letter-spacing: .1894px; }
+.logo--sm .klax { top: 7.67px; height: 14.662px; gap: 4.887px; }
+.logo--sm .klax__mark { width: 47.244px; height: 14.662px; }
+.logo--sm .klax__divider { height: 5.295px; }
+.logo--sm .klax__divider img { width: 5.295px; height: .407px; }
+.logo--sm .klax__tag { width: 54.982px; font-size: 5.702px; line-height: 6.516px; letter-spacing: .1711px; }
+
+/* Amberg Loglay */
+.amberg { position: absolute; left: 0; width: 112px; height: 23.929px; overflow: hidden; }
+.amberg img { position: absolute; left: 0; top: .045px; width: 112px; height: 23.884px; }
+.logo--lg .amberg { top: 6.04px; }
+.logo--sm .amberg { top: 3.04px; }
+
+/* Service 7000 */
+.service7000 { position: absolute; left: 0; }
+.logo--lg .service7000 { top: 4.356px; width: 92px; height: 27.289px; }
+.logo--sm .service7000 { top: 1.887px; width: 88px; height: 26.223px; }
+
+/* Risk & Quality Systems AG (set as text in the design) */
+.rq { position: absolute; left: 0; top: 3px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.logo--lg .rq { font-size: 12.5px; line-height: 15px; }
+.logo--sm .rq { font-size: 10px; line-height: 12px; }
+
+/* OSM Thome */
+.osm { position: absolute; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+.osm__mark { display: flex; align-items: center; justify-content: center; }
+.osm__img { position: relative; overflow: hidden; }
+.osm__img img { position: absolute; left: -2.53%; top: -6.95%; width: 109.47%; height: 109.68%; max-width: none; }
+.osm__name { font-weight: 900; color: var(--dark); line-height: 1.2; white-space: nowrap; }
+.logo--lg .osm { left: 26px; gap: .576px; }
+.logo--lg .osm__mark { width: 24.881px; height: 24.987px; }
+.logo--lg .osm__img { width: 23.492px; height: 23.592px; border-radius: 20.432px; }
+.logo--lg .osm__name { font-size: 9.081px; }
+.logo--sm .osm { left: 21.09px; gap: .473px; }
+.logo--sm .osm__mark { width: 20.433px; height: 20.52px; }
+.logo--sm .osm__img { width: 19.293px; height: 19.375px; border-radius: 16.78px; }
+.logo--sm .osm__name { font-size: 7.458px; }
+
+/* ---------- A4 topic component (V2 back, V3 front and back) ---------- */
+.a4-topics { position: absolute; left: 32px; width: 531px; display: flex; flex-direction: column; }
+.a4-row { display: flex; gap: 16px; align-items: flex-start; }
+.a4-divider { padding: var(--divider-pad, 12px) 0; }
+.a4-divider::before { content: ""; display: block; height: 1px; background: var(--rule); }
+.a4-topic { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; }
+.a4-topic h3 { margin: 0 0 6px; font-weight: 700; font-size: 13px; line-height: 16px; color: var(--blue-mid); }
+.a4-topic .finding { font-weight: 600; font-size: 8.5px; line-height: 12.5px; color: var(--navy); margin-bottom: 6px; }
+.a4-topic .workflow { font-size: 8.5px; line-height: 12.5px; color: var(--ink); margin-bottom: 9px; }
+.a4-topic .ref { border-left: 2px solid var(--blue); padding-left: 8px; font-style: italic; font-size: 8px; line-height: 11.5px; color: var(--navy); }
+
+/* ---------- Print: one design page per sheet, no viewer chrome ---------- */
+@media print {
+  body { background: #fff; }
+  .viewer { display: block; padding: 0; }
+  .viewer-label { display: none; }
+  .sheet { box-shadow: none; width: auto !important; height: auto !important; break-after: page; page-break-after: always; }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .page { transform: none !important; }
+  .page--a4 { zoom: 1.33333; } /* 595 × 842 px design units → A4 */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
