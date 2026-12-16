@@ -164,20 +164,20 @@ img { display: block; }
 
 /* ---------- Client logos in the topic columns (V1 16:9, V3 A4): every logo 20px tall ---------- */
 /* The boxes become plain flex rows sized by their artwork, instead of fixed boxes with offset children. */
-.v1-ref .logo, .a4-topic .logo { height: 20px; width: auto; display: flex; align-items: center; gap: 6px; zoom: 1; }
-.v1-ref .logo-stack .logo, .a4-topic .logo-pair .logo { zoom: 1; }
-.v1-ref .logo .amberg, .a4-topic .logo .amberg { position: static; width: auto; height: 20px; overflow: visible; }
-.v1-ref .logo .amberg img, .a4-topic .logo .amberg img { position: static; display: block; width: auto; height: 20px; }
-.v1-ref .logo .riqs, .a4-topic .logo .riqs { position: static; display: block; width: auto; height: 20px; }
-.v1-ref .logo .bg-logo, .a4-topic .logo .bg-logo { width: 20px; height: 20px; }
-.v1-ref .logo.logo--partners, .a4-topic .logo.logo--partners { width: auto; height: 20px; }
-.v1-ref .logo.logo--partners .blpa, .a4-topic .logo.logo--partners .blpa { width: 20px; height: 20px; }
-.v1-ref .logo.logo--partners .world-bank, .a4-topic .logo.logo--partners .world-bank { width: auto; height: 20px; }
+:is(.v1-ref, .v4-ref) .logo, .a4-topic .logo { height: 20px; width: auto; display: flex; align-items: center; gap: 6px; zoom: 1; }
+:is(.v1-ref, .v4-ref) .logo-stack .logo, .a4-topic .logo-pair .logo { zoom: 1; }
+:is(.v1-ref, .v4-ref) .logo .amberg, .a4-topic .logo .amberg { position: static; width: auto; height: 20px; overflow: visible; }
+:is(.v1-ref, .v4-ref) .logo .amberg img, .a4-topic .logo .amberg img { position: static; display: block; width: auto; height: 20px; }
+:is(.v1-ref, .v4-ref) .logo .riqs, .a4-topic .logo .riqs { position: static; display: block; width: auto; height: 20px; }
+:is(.v1-ref, .v4-ref) .logo .bg-logo, .a4-topic .logo .bg-logo { width: 20px; height: 20px; }
+:is(.v1-ref, .v4-ref) .logo.logo--partners, .a4-topic .logo.logo--partners { width: auto; height: 20px; }
+:is(.v1-ref, .v4-ref) .logo.logo--partners .blpa, .a4-topic .logo.logo--partners .blpa { width: 20px; height: 20px; }
+:is(.v1-ref, .v4-ref) .logo.logo--partners .world-bank, .a4-topic .logo.logo--partners .world-bank { width: auto; height: 20px; }
 /* KLAX: the "KLAX!" mark sets the height (lockup is scaled as one piece) */
-.v1-ref .logo .klax, .a4-topic .logo .klax { position: static; width: auto; }
-.v1-ref .logo--lg .klax { zoom: 1.2321; }   /* 20 / 16.233 */
+:is(.v1-ref, .v4-ref) .logo .klax, .a4-topic .logo .klax { position: static; width: auto; }
+:is(.v1-ref, .v4-ref) .logo--lg .klax { zoom: 1.2321; }   /* 20 / 16.233 */
 .a4-topic .logo--sm .klax { zoom: 1.3641; } /* 20 / 14.662 */
 /* OSM Thome: mark + name stacked, 20px in total */
-.v1-ref .logo .osm, .a4-topic .logo .osm { position: static; transform: none; }
-.v1-ref .logo--lg .osm { zoom: .5485; }     /* 20 / 36.46 */
+:is(.v1-ref, .v4-ref) .logo .osm, .a4-topic .logo .osm { position: static; transform: none; }
+:is(.v1-ref, .v4-ref) .logo--lg .osm { zoom: .5485; }     /* 20 / 36.46 */
 .a4-topic .logo--sm .osm { zoom: .668; }    /* 20 / 29.94 */
