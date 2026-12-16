@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitising Road Infrastructure – DEGESE Brochure V5 (16:9, poster style)</title>
+<link rel="stylesheet" href="../assets/brochure.css">
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+
+  /* ---------- Shared V5 pieces ---------- */
+  .v5-logos { display: flex; align-items: center; gap: 32px; }
+  .v5-rule { position: absolute; left: 96px; right: 96px; height: 1px; background: #c5d3da; }
+  .v5-small { font-size: 18px; line-height: 26px; color: var(--ink); }
+  .v5-giant { position: absolute; margin: 0; font-weight: 900; letter-spacing: -.025em; white-space: nowrap; }
+  /* Chevron cut into a photo; filled with the page colour so it reads as a notch */
+  .v5-notch { position: absolute; width: 230px; height: 230px; clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%); }
+
+  /* ---------- Page 1: cover ---------- */
+  .v5-cover-top { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .v5-cover-top .url { font-weight: 700; font-size: 20px; color: var(--navy); }
+  .v5-cover-head { position: absolute; left: 96px; top: 150px; width: 860px; margin: 0; font-weight: 700; font-size: 54px; line-height: 62px; color: var(--navy); }
+  .v5-cover-note { position: absolute; left: 1188px; top: 156px; width: 560px; }
+  .v5-cover-note strong { display: block; margin-bottom: 10px; font-weight: 700; font-size: 24px; line-height: 30px; color: var(--blue); }
+  .v5-cover-note p { font-size: 21px; line-height: 32px; color: var(--ink); }
+  .v5-cover-meta { position: absolute; left: 96px; right: 96px; top: 330px; display: flex; gap: 72px; font-size: 18px; line-height: 26px; color: var(--ink); }
+  .v5-cover-meta b { font-weight: 700; color: var(--blue); margin-right: 10px; }
+  .v5-cover-meta .end { margin-left: auto; color: #5b6770; }
+  .v5-cover-photo { position: absolute; left: 0; top: 400px; width: 1920px; height: 680px; overflow: hidden; }
+  .v5-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .v5-cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,40,58,0) 30%, rgba(0,40,58,.55) 100%); }
+  .v5-cover .v5-giant { left: 84px; bottom: 34px; font-size: 168px; line-height: 150px; color: #fff; }
+
+  /* ---------- Page 2: why it matters ---------- */
+  .v5-why .v5-logos { position: absolute; right: 96px; top: 60px; }
+  .v5-stats { position: absolute; left: 84px; top: 28px; display: flex; gap: 120px; }
+  .v5-stats strong { display: block; font-weight: 900; font-size: 250px; line-height: 250px; letter-spacing: -.03em; color: var(--navy); }
+  .v5-stats p { margin-left: 12px; width: 500px; font-size: 20px; line-height: 28px; color: var(--ink); }
+  .v5-why h2 { position: absolute; left: 96px; top: 446px; width: 760px; margin: 0; font-weight: 700; font-size: 40px; line-height: 50px; color: var(--navy); }
+  .v5-why .lead { position: absolute; left: 948px; top: 450px; width: 480px; font-size: 21px; line-height: 32px; color: var(--ink); }
+  .v5-why .source { position: absolute; left: 948px; top: 576px; width: 480px; font-size: 14px; line-height: 20px; color: #5b6770; }
+  .v5-contact { position: absolute; left: 1520px; top: 450px; width: 330px; }
+  .v5-contact h3 { margin: 0 0 8px; font-weight: 700; font-size: 22px; line-height: 28px; color: var(--navy); }
+  .v5-contact p { font-size: 17px; line-height: 25px; color: var(--ink); }
+  .v5-contact .url { margin-top: 12px; font-weight: 700; font-size: 18px; color: var(--blue); }
+  .v5-why-photo { position: absolute; left: 0; top: 680px; width: 1920px; height: 400px; overflow: hidden; }
+  .v5-why-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+  .v5-why .v5-notch { left: 1560px; top: 850px; background: #fff; }
+
+  /* ---------- Pages 3–5: one phase each ---------- */
+  .v5-phase { --bg: #fff; --head: var(--navy); --accent: var(--blue); --title: var(--blue-mid); --text: var(--ink); --line: #c5d3da; --quote: var(--navy); background: var(--bg); }
+  .v5-phase--blue { --bg: var(--blue); --head: #fff; --accent: #fff; --title: #fff; --text: #e6f5fc; --line: rgba(255,255,255,.4); --quote: #fff; }
+  .v5-photo { position: absolute; top: 0; right: 0; width: 624px; height: 1080px; overflow: hidden; }
+  .v5-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .v5-phase .v5-notch { left: 1296px; top: 790px; background: var(--bg); }
+  .v5-phase--flip .v5-photo { right: auto; left: 0; }
+  .v5-phase--flip .v5-notch { left: 0; }
+  .v5-col { position: absolute; left: 96px; top: 0; width: 1104px; height: 1080px; }
+  .v5-phase--flip .v5-col { left: 720px; }
+  .v5-col-top { position: absolute; left: 0; right: 0; top: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .v5-col-top .label { font-weight: 700; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .v5-col h2 { position: absolute; left: 0; top: 136px; margin: 0; font-weight: 700; font-size: 60px; line-height: 68px; color: var(--head); }
+  .v5-list { position: absolute; left: 0; right: 0; top: 238px; margin: 0; padding: 0; list-style: none; }
+  .v5-list li { display: grid; grid-template-columns: 92px 1fr 330px; column-gap: 36px; padding: 22px 0 24px; border-top: 1px solid var(--line); }
+  .v5-list li:last-child { border-bottom: 1px solid var(--line); }
+  .v5-list .n { font-weight: 400; font-size: 54px; line-height: 54px; color: var(--accent); }
+  .v5-list h3 { margin: 0 0 8px; font-weight: 700; font-size: 25px; line-height: 31px; color: var(--title); }
+  .v5-list .body { font-size: 17.5px; line-height: 26px; color: var(--text); }
+  .v5-ref { padding-top: 5px; display: flex; flex-direction: column; gap: 12px; }
+  .v5-ref p { border-left: 3px solid var(--accent); padding-left: 12px; font-style: italic; font-size: 15px; line-height: 21px; color: var(--quote); }
+  .v5-phase--blue .v5-ref .logo, .v5-phase--blue .v5-ref .logo-stack { filter: brightness(0) invert(1); }
+  .v5-phase .v5-giant { left: -10px; bottom: 30px; font-size: 176px; line-height: 150px; color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="viewer">
+
+  <!-- ===================== Page 1: cover ===================== -->
+  <div class="viewer-label">V5 · 16:9 · Page 1</div>
+  <div class="sheet" data-max-scale="1">
+    <section class="page page--wide v5-cover" aria-label="Page 1: cover">
+      <div class="v5-cover-top">
+        <div class="v5-logos">
+          <div class="logo-selise" style="width:97.683px;height:44px">
+            <img src="../assets/images/logo-selise.svg" alt="SELISE" style="left:4.27px;top:3.52px;width:85.994px;height:36.78px">
+          </div>
+          <img src="../assets/images/logo-deges.svg" alt="DEGES" style="width:86.923px;height:20px">
+        </div>
+        <span class="url">selisegroup.com</span>
+      </div>
+
+      <p class="v5-cover-head">From first planning to project completion</p>
+      <div class="v5-cover-note">
+        <strong>Nine digital tools, one system</strong>
+        <p>SELISE brings digital experience from construction, infrastructure and industry to each of these areas.</p>
+      </div>
+
+      <div class="v5-rule" style="top:300px"></div>
+      <div class="v5-cover-meta">
+        <span><b>01</b>Planning and approval</span>
+        <span><b>02</b>Tender and construction</span>
+        <span><b>03</b>Acceptance and control</span>
+        <span class="end">SELISE × DEGES</span>
+      </div>
+
+      <div class="v5-cover-photo">
+        <img src="../assets/images/photo-norderelbbruecke.jpg" alt="Aerial view of the Norderelbbrücke on the A 1 (visualisation)">
+      </div>
+      <h1 class="v5-giant">Digitising Road<br>Infrastructure</h1>
+      <p class="photo-credit" style="right:32px;top:416px;font-size:15px;line-height:20px">Norderelbbrücke, A 1 (visualisation)</p>
+    </section>
+  </div>
+
+  <!-- ===================== Page 2: why it matters ===================== -->
+  <div class="viewer-label">V5 · 16:9 · Page 2</div>
+  <div class="sheet" data-max-scale="1">
+    <section class="page page--wide v5-why" aria-label="Page 2: why it matters">
+      <div class="v5-logos">
+        <div class="logo-selise" style="width:97.683px;height:44px">
+          <img src="../assets/images/logo-selise.svg" alt="SELISE" style="left:4.27px;top:3.52px;width:85.994px;height:36.78px">
+        </div>
+        <img src="../assets/images/logo-deges.svg" alt="DEGES" style="width:86.923px;height:20px">
+      </div>
+
+      <div class="v5-stats">
+        <div><strong>57%</strong><p>average schedule overrun on major European projects</p></div>
+        <div><strong>38%</strong><p>of contract value tied up in claims and disputes</p></div>
+      </div>
+
+      <div class="v5-rule" style="top:410px"></div>
+      <h2>The success of a road project depends on more than construction itself.</h2>
+      <p class="lead">It also requires early planning, reliable information and consistent control of contracts, site activity, quality and risk.</p>
+      <p class="source">Source: HKA, CRUX Insight, Ninth Annual Report, 2026</p>
+      <div class="v5-contact">
+        <h3>SELISE Group AG</h3>
+        <p>The Circle 37, 8058 Zürich-Flughafen<br>Switzerland<br>+41 44 805 80 44</p>
+        <p class="url">selisegroup.com</p>
+      </div>
+
+      <div class="v5-why-photo">
+        <img src="../assets/images/photo-verkehrsleitung.jpg" alt="Motorway traffic management at a construction site">
+      </div>
+      <div class="v5-notch"></div>
+    </section>
+  </div>
+
+  <!-- ===================== Page 3: phase 01 ===================== -->
+  <div class="viewer-label">V5 · 16:9 · Page 3</div>
+  <div class="sheet" data-max-scale="1">
+    <section class="page page--wide v5-phase" aria-label="Page 3: planning and approval">
+      <div class="v5-photo"><img src="../assets/images/crop-planning.jpg" alt="Marshland, river and motorway bridge on the A 1 (visualisation)"></div>
+      <div class="v5-notch"></div>
+      <div class="v5-col">
+        <div class="v5-col-top">
+          <div class="v5-logos">
+            <div class="logo-selise" style="width:97.683px;height:44px">
+              <img src="../assets/images/logo-selise.svg" alt="SELISE" style="left:4.27px;top:3.52px;width:85.994px;height:36.78px">
+            </div>
+            <img src="../assets/images/logo-deges.svg" alt="DEGES" style="width:86.923px;height:20px">
+          </div>
+          <span class="label">Phase 01 of 03</span>
+        </div>
+        <h2>Planning and approval</h2>
+        <ol class="v5-list">
+          <li>
+            <span class="n">01</span>
+            <div><h3>Project Planning</h3><p class="body">The planning cockpit maps and compares route variants by cost, land requirement, environmental impact and CO₂ emissions. It brings BIM models, DEGES-GeO data, schedules, approvals, land acquisition and project contacts together in one system.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><div class="amberg"><img src="../assets/images/logo-amberg-loglay.svg" alt="Amberg Loglay"></div></div>
+              <p>For Amberg Loglay, SELISE built a web platform for planning construction site layouts.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div><h3>Documents and Approvals</h3><p class="body">The document workspace supports model-based reviews and manages plans, IFC models and comments with version control, access rights and a full change log. It also tracks plan approval conditions from start to finish.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
+              <p>For Risk &amp; Quality Systems AG, SELISE developed document control with version history and multi-stage reviewer workflows.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div><h3>Public Communication</h3><p class="body">KLAX AI drafts replies to public enquiries directly from project documents, with sources cited, for staff to approve. Formal objections go straight to the existing objection management system.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><div class="klax"><img class="klax__mark" src="../assets/images/logo-klax.svg" alt="KLAX!"><span class="klax__divider"><img src="../assets/images/logo-klax-divider.svg" alt=""></span><span class="klax__tag">Business AI. Simplified.</span></div></div>
+              <p>SELISE built KLAX AI to answer questions from an organisation's own documents, with sources cited, across websites and other channels.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="v5-giant" aria-hidden="true">Planning</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== Page 4: phase 02 ===================== -->
+  <div class="viewer-label">V5 · 16:9 · Page 4</div>
+  <div class="sheet" data-max-scale="1">
+    <section class="page page--wide v5-phase v5-phase--blue v5-phase--flip" aria-label="Page 4: tender and construction">
+      <div class="v5-photo"><img src="../assets/images/crop-construction.jpg" alt="Motorway construction zone with lane markers and lorries"></div>
+      <div class="v5-notch"></div>
+      <div class="v5-col">
+        <div class="v5-col-top">
+          <div class="v5-logos">
+            <div class="logo-selise" style="width:97.683px;height:44px">
+              <img src="../assets/images/logo-selise-white.svg" alt="SELISE" style="left:4.27px;top:3.52px;width:85.994px;height:36.78px">
+            </div>
+            <img src="../assets/images/logo-deges-white.svg" alt="DEGES" style="width:86.923px;height:20px">
+          </div>
+          <span class="label">Phase 02 of 03</span>
+        </div>
+        <h2>Tender and construction</h2>
+        <ol class="v5-list">
+          <li>
+            <span class="n">01</span>
+            <div><h3>Tender and Bid Management</h3><p class="body">From internal approval to award, the tender portal guides procedures step by step, uniting BIM models, bills of quantities and bidder questions. It then tracks change orders to digital signature, complementing the Digitaler Nachtrag, and checks invoices against iTWO data before payment in SAP.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
+              <p>For Risk &amp; Quality Systems AG, SELISE built a step-by-step process that takes documents from internal approval to digital signature.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div><h3>AI-Assisted Project Office</h3><p class="body">The project office brings tasks, approvals and records together in one place. KLAX agents use the DEGES knowledge base to answer questions, draft documents and find similar past cases, with direct links to the source.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><div class="klax"><img class="klax__mark" src="../assets/images/logo-klax.svg" alt="KLAX!"><span class="klax__divider"><img src="../assets/images/logo-klax-divider.svg" alt=""></span><span class="klax__tag">Business AI. Simplified.</span></div></div>
+              <p>KLAX AI supports internal teams, with answers linked to the exact page of the source document.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div><h3>Site Monitoring</h3><p class="body">On site, the logistics tracker monitors vehicles, deliveries and materials from arrival to departure. Delivery notes, photos and daily reports are automatically recorded with time and location in the digital site diary.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg logo--partners"><img class="blpa" src="../assets/images/logo-blpa.png" alt="Bangladesh Land Port Authority"><img class="world-bank" src="../assets/images/logo-world-bank.png" alt="The World Bank"></div>
+              <p>For the Bangladesh Land Port Authority, SELISE is developing a real-time border management system that tracks vehicles, cargo and payments from entry to exit gate.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="v5-giant" aria-hidden="true">Construction</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== Page 5: phase 03 ===================== -->
+  <div class="viewer-label">V5 · 16:9 · Page 5</div>
+  <div class="sheet" data-max-scale="1">
+    <section class="page page--wide v5-phase" aria-label="Page 5: acceptance and control">
+      <div class="v5-photo"><img src="../assets/images/crop-acceptance.jpg" alt="Pylons and deck of the Norderelbbrücke above the Elbe (visualisation)"></div>
+      <div class="v5-notch"></div>
+      <div class="v5-col">
+        <div class="v5-col-top">
+          <div class="v5-logos">
+            <div class="logo-selise" style="width:97.683px;height:44px">
+              <img src="../assets/images/logo-selise.svg" alt="SELISE" style="left:4.27px;top:3.52px;width:85.994px;height:36.78px">
+            </div>
+            <img src="../assets/images/logo-deges.svg" alt="DEGES" style="width:86.923px;height:20px">
+          </div>
+          <span class="label">Phase 03 of 03</span>
+        </div>
+        <h2>Acceptance and control</h2>
+        <ol class="v5-list">
+          <li>
+            <span class="n">01</span>
+            <div><h3>Quality and Acceptance</h3><p class="body">The auditing app guides inspectors through on-site checklists and material tests. It links defects, test certificates and acceptance records directly to the digital model, ready for handover and the digital twin.</p></div>
+            <div class="v5-ref">
+              <div class="logo-stack"><div class="logo logo--lg"><img class="bg-logo" src="../assets/images/logo-bg.png" alt="BG Ingénieurs Conseils"></div><div class="logo logo--lg"><div class="amberg"><img src="../assets/images/logo-amberg-loglay.svg" alt="Amberg Loglay"></div></div></div>
+              <p>SELISE built a mobile tool for auditing construction sites and materials for BG Ingénieurs Conseils, and digital handover records with photos and a full change history for Amberg Loglay.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <div><h3>Risk Management</h3><p class="body">Across every project, the risk register scores risks by probability and impact, assigns clear ownership and monitors countermeasures. A live risk matrix highlights the top priorities.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
+              <p>For Risk &amp; Quality Systems AG, SELISE developed a risk register with a probability and impact matrix, designated owners and linked measures.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <div><h3>Portfolio Management</h3><p class="body">One dashboard compares all projects against the same KPIs, combining SAP costs with forecast completion dates. It flags budget and schedule risks early and generates reports for management and shareholders.</p></div>
+            <div class="v5-ref">
+              <div class="logo logo--lg"><div class="osm"><div class="osm__mark"><div class="osm__img"><img src="../assets/images/logo-osm-thome-mark.png" alt=""></div></div><span class="osm__name">OSM Thome</span></div></div>
+              <p>For OSM Thome, SELISE consolidated the data of two merged shipping companies in one central dashboard.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="v5-giant" aria-hidden="true">Acceptance</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="../assets/brochure.js"></script>
+</body>
+</html>
