@@ -126,7 +126,7 @@ img { display: block; }
 
 /* ---------- A4 topic component (V2 back, V3 front and back) ---------- */
 .a4-topics { position: absolute; left: 32px; width: 531px; display: flex; flex-direction: column; }
-.a4-row { display: flex; gap: 16px; align-items: flex-start; }
+.a4-row { display: flex; gap: 16px; align-items: stretch; }
 .a4-divider { padding: var(--divider-pad, 12px) 0; }
 .a4-divider::before { content: ""; display: block; height: 1px; background: var(--rule); }
 .a4-topic { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; }
@@ -134,6 +134,8 @@ img { display: block; }
 .a4-topic .finding { font-weight: 600; font-size: 8.5px; line-height: 12.5px; color: var(--navy); margin-bottom: 6px; }
 .a4-topic .workflow { font-size: 8.5px; line-height: 12.5px; color: var(--ink); margin-bottom: 9px; }
 .a4-topic .ref { border-left: 2px solid var(--blue); padding-left: 8px; font-style: italic; font-size: 8px; line-height: 11.5px; color: var(--navy); }
+/* Push the client logo + "SELISE work" line to the bottom of each column, so they line up across the row */
+.a4-topic .workflow + * { margin-top: auto; }
 /* Client logo sitting above the "SELISE work" line */
 .a4-topic .ref-logo { margin-bottom: 7px; }
 /* Rows where one heading wraps to two lines: reserve two lines so every body text starts at the same height */
@@ -159,3 +161,23 @@ img { display: block; }
   .page--a4 { zoom: 1.33333; } /* 595 × 842 px design units → A4 */
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Client logos in the topic columns (V1 16:9, V3 A4): every logo 20px tall ---------- */
+/* The boxes become plain flex rows sized by their artwork, instead of fixed boxes with offset children. */
+.v1-ref .logo, .a4-topic .logo { height: 20px; width: auto; display: flex; align-items: center; gap: 6px; zoom: 1; }
+.v1-ref .logo-stack .logo, .a4-topic .logo-pair .logo { zoom: 1; }
+.v1-ref .logo .amberg, .a4-topic .logo .amberg { position: static; width: auto; height: 20px; overflow: visible; }
+.v1-ref .logo .amberg img, .a4-topic .logo .amberg img { position: static; display: block; width: auto; height: 20px; }
+.v1-ref .logo .riqs, .a4-topic .logo .riqs { position: static; display: block; width: auto; height: 20px; }
+.v1-ref .logo .bg-logo, .a4-topic .logo .bg-logo { width: 20px; height: 20px; }
+.v1-ref .logo.logo--partners, .a4-topic .logo.logo--partners { width: auto; height: 20px; }
+.v1-ref .logo.logo--partners .blpa, .a4-topic .logo.logo--partners .blpa { width: 20px; height: 20px; }
+.v1-ref .logo.logo--partners .world-bank, .a4-topic .logo.logo--partners .world-bank { width: auto; height: 20px; }
+/* KLAX: the "KLAX!" mark sets the height (lockup is scaled as one piece) */
+.v1-ref .logo .klax, .a4-topic .logo .klax { position: static; width: auto; }
+.v1-ref .logo--lg .klax { zoom: 1.2321; }   /* 20 / 16.233 */
+.a4-topic .logo--sm .klax { zoom: 1.3641; } /* 20 / 14.662 */
+/* OSM Thome: mark + name stacked, 20px in total */
+.v1-ref .logo .osm, .a4-topic .logo .osm { position: static; transform: none; }
+.v1-ref .logo--lg .osm { zoom: .5485; }     /* 20 / 36.46 */
+.a4-topic .logo--sm .osm { zoom: .668; }    /* 20 / 29.94 */
