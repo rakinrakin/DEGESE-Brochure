@@ -16,15 +16,23 @@
   /* Chevron cut into a photo; filled with the page colour so it reads as a notch */
   .v5-notch { position: absolute; width: 230px; height: 230px; clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%); }
 
+  /* Phase strip: the three phases joined by small chevrons; the current one is highlighted */
+  .v5-steps { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; font-size: 18px; line-height: 26px; color: var(--ink); white-space: nowrap; }
+  .v5-steps li + li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin: 0 18px 1px; background: var(--blue); clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%); }
+  .v5-col-top .v5-steps { font-size: 16px; color: #7d8d96; }
+  .v5-col-top .v5-steps .on { font-weight: 700; color: var(--navy); }
+  .v5-phase--blue .v5-col-top .v5-steps { color: rgba(255,255,255,.62); }
+  .v5-phase--blue .v5-col-top .v5-steps .on { color: #fff; }
+  .v5-phase--blue .v5-steps li + li::before { background: #fff; }
+
   /* ---------- Page 1: cover ---------- */
   .v5-cover-top { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; align-items: center; justify-content: space-between; }
   .v5-cover-top .url { font-weight: 700; font-size: 20px; color: var(--navy); }
   .v5-cover-head { position: absolute; left: 96px; top: 150px; width: 860px; margin: 0; font-weight: 700; font-size: 54px; line-height: 62px; color: var(--navy); }
   .v5-cover-note { position: absolute; left: 1188px; top: 156px; width: 560px; }
-  .v5-cover-note strong { display: block; margin-bottom: 10px; font-weight: 700; font-size: 24px; line-height: 30px; color: var(--blue); }
+  .v5-cover-note strong { display: block; margin-bottom: 10px; font-weight: 700; font-size: 24px; line-height: 30px; color: var(--navy); }
   .v5-cover-note p { font-size: 21px; line-height: 32px; color: var(--ink); }
-  .v5-cover-meta { position: absolute; left: 96px; right: 96px; top: 330px; display: flex; gap: 72px; font-size: 18px; line-height: 26px; color: var(--ink); }
-  .v5-cover-meta b { font-weight: 700; color: var(--blue); margin-right: 10px; }
+  .v5-cover-meta { position: absolute; left: 96px; right: 96px; top: 330px; display: flex; align-items: center; font-size: 18px; line-height: 26px; color: var(--ink); }
   .v5-cover-meta .end { margin-left: auto; color: #5b6770; }
   .v5-cover-photo { position: absolute; left: 0; top: 400px; width: 1920px; height: 680px; overflow: hidden; }
   .v5-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
@@ -33,10 +41,10 @@
 
   /* ---------- Page 2: why it matters ---------- */
   .v5-why .v5-logos { position: absolute; right: 96px; top: 60px; }
-  .v5-stats { position: absolute; left: 84px; top: 28px; display: flex; gap: 120px; }
-  .v5-stats strong { display: block; font-weight: 900; font-size: 250px; line-height: 250px; letter-spacing: -.03em; color: var(--navy); }
+  .v5-stats { position: absolute; left: 88px; top: 70px; display: flex; gap: 150px; }
+  .v5-stats strong { display: block; font-weight: 400; font-size: 190px; line-height: 200px; letter-spacing: -.02em; color: var(--blue); }
   .v5-stats p { margin-left: 12px; width: 500px; font-size: 20px; line-height: 28px; color: var(--ink); }
-  .v5-why h2 { position: absolute; left: 96px; top: 446px; width: 760px; margin: 0; font-weight: 700; font-size: 40px; line-height: 50px; color: var(--navy); }
+  .v5-why h2 { position: absolute; left: 96px; top: 446px; width: 760px; margin: 0; font-weight: 700; font-size: 46px; line-height: 56px; color: var(--navy); }
   .v5-why .lead { position: absolute; left: 948px; top: 450px; width: 480px; font-size: 21px; line-height: 32px; color: var(--ink); }
   .v5-why .source { position: absolute; left: 948px; top: 576px; width: 480px; font-size: 14px; line-height: 20px; color: #5b6770; }
   .v5-contact { position: absolute; left: 1520px; top: 450px; width: 330px; }
@@ -48,7 +56,7 @@
   .v5-why .v5-notch { left: 1560px; top: 850px; background: #fff; }
 
   /* ---------- Pages 3–5: one phase each ---------- */
-  .v5-phase { --bg: #fff; --head: var(--navy); --accent: var(--blue); --title: var(--blue-mid); --text: var(--ink); --line: #c5d3da; --quote: var(--navy); background: var(--bg); }
+  .v5-phase { --bg: #fff; --head: var(--navy); --accent: var(--blue); --title: var(--navy); --text: var(--ink); --line: #c5d3da; --quote: var(--navy); background: var(--bg); }
   .v5-phase--blue { --bg: var(--blue); --head: #fff; --accent: #fff; --title: #fff; --text: #e6f5fc; --line: rgba(255,255,255,.4); --quote: #fff; }
   .v5-photo { position: absolute; top: 0; right: 0; width: 624px; height: 1080px; overflow: hidden; }
   .v5-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -61,14 +69,17 @@
   .v5-col-top .label { font-weight: 700; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
   .v5-col h2 { position: absolute; left: 0; top: 136px; margin: 0; font-weight: 700; font-size: 60px; line-height: 68px; color: var(--head); }
   .v5-list { position: absolute; left: 0; right: 0; top: 238px; margin: 0; padding: 0; list-style: none; }
-  .v5-list li { display: grid; grid-template-columns: 34px 1fr 330px; column-gap: 36px; padding: 22px 0 24px; border-top: 1px solid var(--line); }
+  .v5-list li { display: grid; grid-template-columns: 18px 1fr 330px; column-gap: 22px; padding: 22px 0 24px; border-top: 1px solid var(--line); }
   .v5-list li:last-child { border-bottom: 1px solid var(--line); }
   /* Small chevron marker in place of 01/02/03 (same shape as the photo notch) */
-  .v5-list .n { width: 30px; height: 30px; margin-top: 1px; font-size: 0; background: var(--accent); clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%); }
+  .v5-list .n { width: 18px; height: 18px; margin-top: 7px; font-size: 0; background: var(--accent); clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%); }
   .v5-list h3 { margin: 0 0 8px; font-weight: 700; font-size: 25px; line-height: 31px; color: var(--title); }
   .v5-list .body { font-size: 17.5px; line-height: 26px; color: var(--text); }
   .v5-ref { padding-top: 5px; display: flex; flex-direction: column; gap: 12px; }
   .v5-ref p { border-left: 3px solid var(--accent); padding-left: 12px; font-style: italic; font-size: 15px; line-height: 21px; color: var(--quote); }
+  .v5-ref .logo:has(.osm) { height: auto; }
+  .v5-ref .logo--lg .osm { zoom: 1.25; flex-direction: row; gap: 7px; }
+  .v5-ref .logo--lg .osm__name { font-size: 14px; }
   .v5-phase--blue .v5-ref .logo, .v5-phase--blue .v5-ref .logo-stack { filter: brightness(0) invert(1); }
   .v5-phase .v5-giant { left: -10px; bottom: 30px; font-size: 176px; line-height: 150px; color: var(--accent); }
 
@@ -78,10 +89,10 @@
   .v5-glance h2 { position: absolute; left: 0; top: 132px; margin: 0; font-weight: 700; font-size: 60px; line-height: 68px; color: var(--navy); }
   .v5-glance .intro { position: absolute; left: 0; top: 230px; width: 780px; font-size: 21px; line-height: 32px; color: var(--ink); }
   .v5-swiss { position: absolute; left: 0; top: 344px; display: flex; align-items: center; gap: 14px; font-size: 19px; line-height: 26px; color: var(--ink); white-space: nowrap; }
-  .v5-swiss b { font-weight: 700; color: var(--dark); }
+  .v5-swiss b { font-weight: 700; color: var(--navy); }
   .v5-swiss svg { flex: none; width: 28px; height: 28px; }
   .v5-figures { position: absolute; left: 0; top: 436px; width: 800px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 26px; column-gap: 40px; }
-  .v5-figures strong { display: block; font-weight: 900; font-size: 112px; line-height: 108px; letter-spacing: -.03em; color: var(--blue); }
+  .v5-figures strong { display: block; font-weight: 400; font-size: 104px; line-height: 108px; letter-spacing: -.02em; color: var(--blue); }
   .v5-figures span { display: block; margin-top: 2px; font-size: 21px; line-height: 28px; color: var(--ink); }
   .v5-certs { position: absolute; left: 0; top: 860px; display: flex; align-items: center; gap: 20px; }
   .v5-certs svg { flex: none; width: 92px; height: 92px; }
@@ -131,9 +142,7 @@
 
       <div class="v5-rule" style="top:300px"></div>
       <div class="v5-cover-meta">
-        <span><b>01</b>Planning and approval</span>
-        <span><b>02</b>Tender and construction</span>
-        <span><b>03</b>Acceptance and control</span>
+        <ol class="v5-steps"><li>Planning and approval</li><li>Tender and construction</li><li>Acceptance and control</li></ol>
         <span class="end">SELISE × DEGES</span>
       </div>
 
@@ -192,7 +201,7 @@
             </div>
             <img src="../assets/images/logo-deges.svg" alt="DEGES" style="width:86.923px;height:20px">
           </div>
-          <span class="label">Phase 01 of 03</span>
+          <ol class="v5-steps" aria-label="Phases"><li class="on" aria-current="step">Planning and approval</li><li>Tender and construction</li><li>Acceptance and control</li></ol>
         </div>
         <h2>Planning and approval</h2>
         <ol class="v5-list">
@@ -240,7 +249,7 @@
             </div>
             <img src="../assets/images/logo-deges-white.svg" alt="DEGES" style="width:86.923px;height:20px">
           </div>
-          <span class="label">Phase 02 of 03</span>
+          <ol class="v5-steps" aria-label="Phases"><li>Planning and approval</li><li class="on" aria-current="step">Tender and construction</li><li>Acceptance and control</li></ol>
         </div>
         <h2>Tender and construction</h2>
         <ol class="v5-list">
@@ -288,7 +297,7 @@
             </div>
             <img src="../assets/images/logo-deges.svg" alt="DEGES" style="width:86.923px;height:20px">
           </div>
-          <span class="label">Phase 03 of 03</span>
+          <ol class="v5-steps" aria-label="Phases"><li>Planning and approval</li><li>Tender and construction</li><li class="on" aria-current="step">Acceptance and control</li></ol>
         </div>
         <h2>Acceptance and control</h2>
         <ol class="v5-list">
