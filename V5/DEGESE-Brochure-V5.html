@@ -85,15 +85,19 @@
   .v5-figures span { display: block; margin-top: 2px; font-size: 21px; line-height: 28px; color: var(--ink); }
   .v5-certs { position: absolute; left: 0; top: 860px; display: flex; align-items: center; gap: 20px; }
   .v5-certs svg { flex: none; width: 92px; height: 92px; }
+  .v5-certs .badge { flex: none; width: 92px; height: 92px; display: block; }
+  .v5-certs .badge--dark { border-radius: 50%; background: #1d3f75; padding: 9px; }
+  .v5-certs .badge--dark img { display: block; width: 100%; height: 100%; }
   .v5-certs p { margin-left: 14px; width: 360px; font-size: 20px; line-height: 28px; color: var(--ink); }
   .v5-map { position: absolute; left: 1000px; top: 0; width: 920px; height: 1080px; background: radial-gradient(120% 80% at 70% 30%, #0a8fcb 0, var(--blue) 45%, var(--blue-mid) 100%); color: #fff; overflow: hidden; }
-  .v5-map::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,255,255,.2) 1.5px, transparent 2px) 0 0 / 18px 18px; }
+  .v5-map::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,255,255,.09) 1.5px, transparent 2px) 0 0 / 18px 18px; }
   .v5-region { position: absolute; left: 0; width: 920px; height: 540px; }
   .v5-region + .v5-region { top: 540px; border-top: 1px solid rgba(255,255,255,.3); }
-  .v5-region .name { position: absolute; left: 56px; bottom: 40px; font-weight: 700; font-size: 16px; letter-spacing: .2em; text-transform: uppercase; }
+  .v5-region .dots { position: absolute; left: 0; top: 0; width: 920px; height: 540px; }
+  .v5-region .name { position: absolute; left: 56px; bottom: 40px; text-shadow: 0 0 6px #006b9c, 0 0 12px #006b9c; font-weight: 700; font-size: 16px; letter-spacing: .2em; text-transform: uppercase; }
   .v5-city { position: absolute; width: 0; height: 0; }
   .v5-city::before { content: ""; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px rgba(255,255,255,.18), 0 0 22px 6px rgba(255,255,255,.35); }
-  .v5-city div { position: absolute; left: 24px; top: -22px; white-space: nowrap; }
+  .v5-city div { position: absolute; left: 24px; top: -22px; white-space: nowrap; text-shadow: 0 0 6px #006b9c, 0 0 12px #006b9c, 0 0 18px #006b9c; }
   .v5-city b { display: block; font-weight: 900; font-size: 27px; line-height: 30px; letter-spacing: .03em; text-transform: uppercase; }
   .v5-city span { display: block; font-size: 19px; line-height: 26px; color: #e6f5fc; }
   .v5-city.left div { left: auto; right: 24px; text-align: right; }
@@ -347,8 +351,8 @@
         </div>
         <div class="v5-rule" style="left:0;right:0;top:828px"></div>
         <div class="v5-certs">
-          <svg viewBox="0 0 92 92" role="img" aria-label="ISO 27001"><circle cx="46" cy="46" r="45" fill="#1d3f75"/><circle cx="46" cy="46" r="37" fill="none" stroke="#fff" stroke-width="1.5"/><text x="46" y="47" text-anchor="middle" fill="#fff" font-family="Lato" font-weight="900" font-size="20">ISO</text><text x="46" y="65" text-anchor="middle" fill="#fff" font-family="Lato" font-weight="700" font-size="12">27001</text></svg>
-          <svg viewBox="0 0 92 92" role="img" aria-label="ISO 9001"><circle cx="46" cy="46" r="45" fill="#1d5fa8"/><circle cx="46" cy="46" r="37" fill="none" stroke="#fff" stroke-width="1.5"/><text x="46" y="47" text-anchor="middle" fill="#fff" font-family="Lato" font-weight="900" font-size="20">ISO</text><text x="46" y="65" text-anchor="middle" fill="#fff" font-family="Lato" font-weight="700" font-size="12">9001</text></svg>
+          <img class="badge" src="../assets/images/badge-iso-27001.png" alt="ISO 27001 certified">
+          <span class="badge badge--dark"><img src="../assets/images/badge-iso-9001-white.png" alt="ISO 9001 certified"></span>
           <svg viewBox="0 0 92 92" role="img" aria-label="GDPR"><circle cx="46" cy="46" r="45" fill="#24337a"/><text x="46" y="52" text-anchor="middle" fill="#fff" font-family="Lato" font-weight="900" font-size="17">GDPR</text><path transform="translate(80.0 46.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(75.4 63.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(63.0 75.4)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(46.0 80.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(29.0 75.4)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(16.6 63.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(12.0 46.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(16.6 29.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(29.0 16.6)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(46.0 12.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(63.0 16.6)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/><path transform="translate(75.4 29.0)" d="M0-4.2 1.2-1.3 4.2-1.3 1.8.6 2.6 3.6 0 1.8-2.6 3.6-1.8.6-4.2-1.3-1.2-1.3z" fill="#ffcc00"/></svg>
           <p>Certified for security and quality</p>
         </div>
@@ -356,19 +360,21 @@
 
       <div class="v5-map" aria-label="SELISE offices">
         <div class="v5-region">
-          <div class="v5-city" style="left:420px;top:120px"><div><b>Berlin</b><span>European office</span></div></div>
-          <div class="v5-city" style="left:300px;top:256px"><div><b>Zürich</b><span>Global headquarters</span></div></div>
-          <div class="v5-city" style="left:640px;top:236px"><div><b>Chernivtsi</b><span>Delivery hub</span></div></div>
-          <div class="v5-city" style="left:130px;top:396px"><div><b>Barcelona</b><span>European office</span></div></div>
-          <div class="v5-city" style="left:560px;top:392px"><div><b>Prizren</b><span>Support &amp; technology</span></div></div>
+          <img class="dots" src="../assets/images/map-dots-europe.svg" alt="">
+          <div class="v5-city" style="left:448px;top:108px"><div><b>Berlin</b><span>European office</span></div></div>
+          <div class="v5-city" style="left:351px;top:259px"><div><b>Zürich</b><span>Global headquarters</span></div></div>
+          <div class="v5-city" style="left:699px;top:232px"><div><b>Chernivtsi</b><span>Delivery hub</span></div></div>
+          <div class="v5-city" style="left:223px;top:435px"><div><b>Barcelona</b><span>European office</span></div></div>
+          <div class="v5-city" style="left:595px;top:410px"><div><b>Prizren</b><span>Support &amp; technology</span></div></div>
           <span class="name">Europe</span>
         </div>
         <div class="v5-region">
-          <div class="v5-city" style="left:110px;top:250px"><div><b>Dubai</b><span>Business hub</span></div></div>
-          <div class="v5-city left" style="left:560px;top:196px"><div><b>Kathmandu</b><span>Delivery hub</span></div></div>
-          <div class="v5-city above" style="left:640px;top:180px"><div><b>Thimphu</b><span>Delivery hub</span></div></div>
-          <div class="v5-city" style="left:676px;top:236px"><div><b>Gelephu</b><span>Delivery hub</span></div></div>
-          <div class="v5-city below" style="left:640px;top:310px"><div><b>Dhaka</b><span>Delivery hub</span></div></div>
+          <img class="dots" src="../assets/images/map-dots-asia.svg" alt="">
+          <div class="v5-city" style="left:152px;top:285px"><div><b>Dubai</b><span>Business hub</span></div></div>
+          <div class="v5-city left" style="left:646px;top:239px"><div><b>Kathmandu</b><span>Delivery hub</span></div></div>
+          <div class="v5-city above" style="left:708px;top:218px"><div><b>Thimphu</b><span>Delivery hub</span></div></div>
+          <div class="v5-city" style="left:748px;top:262px"><div><b>Gelephu</b><span>Delivery hub</span></div></div>
+          <div class="v5-city below" style="left:730px;top:310px"><div><b>Dhaka</b><span>Delivery hub</span></div></div>
           <span class="name">Middle East and South Asia</span>
         </div>
       </div>
