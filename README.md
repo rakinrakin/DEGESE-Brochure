@@ -1,24 +1,34 @@
-# DEGESE Brochure: *Digitizing Road Infrastructure*
+# DEGESE Brochure: *Digitising Road Infrastructure*
 
 Three design versions of the SELISE × DEGES brochure, exported from Figma ([Sketch Book, Page 19](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=647-444)).
 
 | Version | Format | Pages | PDF | HTML |
 |---|---|---|---|---|
-| **V1** | 16:9 (1920 × 1080) | Front: cover + intro · Back: nine digital tools | [PDF](V1/DEGESE-Brochure-V1.pdf) | [HTML](V1/DEGESE-Brochure-V1.html) |
-| **V2** | A4 (595 × 842 pt) | Front: cover + SELISE in practice · Back: nine tools + contact | [PDF](V2/DEGESE-Brochure-V2.pdf) | [HTML](V2/DEGESE-Brochure-V2.html) |
-| **V3** | A4 (595 × 842 pt) | Front: cover + first three tools · Back: remaining tools + contact | [PDF](V3/DEGESE-Brochure-V3.pdf) | [HTML](V3/DEGESE-Brochure-V3.html) |
+| **V1** | 16:9 (1920 × 1080) | Front: cover + intro · Back: nine topics | [PDF](V1/DEGESE-Brochure-V1.pdf) | [HTML](V1/DEGESE-Brochure-V1.html) |
+| **V2** | A4 (595 × 842 pt) | Front: cover + SELISE in practice · Back: nine topics + contact | [PDF](V2/DEGESE-Brochure-V2.pdf) | [HTML](V2/DEGESE-Brochure-V2.html) |
+| **V3** | A4 (595 × 842 pt) | Front: cover + first three topics · Back: remaining topics + contact | [PDF](V3/DEGESE-Brochure-V3.pdf) | [HTML](V3/DEGESE-Brochure-V3.html) |
 
 Each version folder holds:
 
-- `DEGESE-Brochure-V*.pdf`: both pages as a vector PDF exported from Figma
-- `DEGESE-Brochure-V*.html`: the same two pages as HTML/CSS with real, selectable text
+- `DEGESE-Brochure-V*.pdf`: both pages as a vector PDF, printed from the HTML with headless Chrome
+- `DEGESE-Brochure-V*.html`: the two pages as HTML/CSS with real, selectable text (the source of the PDF and PNGs)
 - `V*-front.png`, `V*-back.png`: full-resolution images of each page
 
 The `previews/` folder has one image per version showing both pages together.
 
+## Changes since the Figma export
+
+The PDFs and PNGs are generated from the HTML, which has moved on from the Figma frames listed below:
+
+- **Copy (all versions):** the same text in V1, V2 and V3. Each of the nine topics describes what the tool does, followed by the SELISE reference; research findings are no longer quoted per topic. Land Acquisition is replaced by Site Monitoring.
+- **Cover:** new subtitle and intro, plus two statistics (HKA, CRUX Insight, Ninth Annual Report, 2026).
+- **Back pages:** no closing copy. V2 and V3 end with SELISE Group AG contact details.
+- **Client references:** V3 shows the client logo with each reference.
+- **Photo credit:** "Norderelbbrücke, A 1 (visualisation)" is on every cover.
+
 ## HTML versions
 
-The HTML pages are built from the Figma frames (same text, colours, spacing and logos) and share `assets/`:
+The HTML pages are based on the Figma frames and share `assets/`:
 
 - `assets/brochure.css`: fonts, colours, the partner logos and the A4 topic layout
 - `assets/brochure.js`: scales the pages to fit the browser window

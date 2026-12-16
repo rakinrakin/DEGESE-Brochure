@@ -87,6 +87,28 @@ img { display: block; }
 .logo--lg .rq { font-size: 12.5px; line-height: 15px; }
 .logo--sm .rq { font-size: 10px; line-height: 12px; }
 
+/* RiQS (Risk & Quality Systems AG) */
+.riqs { position: absolute; left: 0; width: auto; }
+.logo--lg .riqs { top: 8px; height: 20px; }
+.logo--sm .riqs { top: 6px; height: 18px; }
+
+/* Bangladesh Land Port Authority; a flex row so a partner logo can sit beside it */
+.logo--partners { display: flex; align-items: center; gap: 8px; }
+.logo--lg.logo--partners { height: 58px; }
+.logo--sm.logo--partners { height: 36px; gap: 6px; }
+.logo--partners .blpa { height: 100%; width: auto; }
+.logo--partners img { flex: none; }
+.logo--partners .world-bank { height: auto; }
+.logo--lg.logo--partners { width: 188px; }
+.logo--lg.logo--partners .world-bank { width: 122px; }
+.logo--sm.logo--partners { width: 112px; }
+.logo--sm.logo--partners .world-bank { width: 72px; }
+.a4-topic .logo--sm.logo--partners { width: 156px; }
+.a4-topic .logo--sm.logo--partners .world-bank { width: 108px; }
+
+/* BG Ingénieurs Conseils */
+.bg-logo { display: block; height: 100%; width: auto; }
+
 /* OSM Thome */
 .osm { position: absolute; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
 .osm__mark { display: flex; align-items: center; justify-content: center; }
@@ -112,6 +134,19 @@ img { display: block; }
 .a4-topic .finding { font-weight: 600; font-size: 8.5px; line-height: 12.5px; color: var(--navy); margin-bottom: 6px; }
 .a4-topic .workflow { font-size: 8.5px; line-height: 12.5px; color: var(--ink); margin-bottom: 9px; }
 .a4-topic .ref { border-left: 2px solid var(--blue); padding-left: 8px; font-style: italic; font-size: 8px; line-height: 11.5px; color: var(--navy); }
+/* Client logo sitting above the "SELISE work" line */
+.a4-topic .ref-logo { margin-bottom: 7px; }
+/* Rows where one heading wraps to two lines: reserve two lines so every body text starts at the same height */
+.a4-row--aligned .a4-topic h3 { min-height: 32px; }
+/* Two client logos side by side (A4) or stacked (16:9) */
+.a4-topic .logo-pair { display: flex; align-items: center; gap: 8px; }
+.logo--xs { zoom: .9; }
+.logo-stack { display: flex; flex-direction: row; align-items: center; gap: 10px; flex: none; }
+.logo-stack .logo--lg:last-child { zoom: .8; }
+.logo-stack .logo--lg:first-child { width: 40px; height: 40px; }
+
+/* Photo credit set over the bottom edge of a cover photo */
+.photo-credit { position: absolute; font-size: 7px; line-height: 10px; color: #fff; text-shadow: 0 0 4px rgba(0,0,0,.5); white-space: nowrap; }
 
 /* ---------- Print: one design page per sheet, no viewer chrome ---------- */
 @media print {

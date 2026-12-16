@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digitizing Road Infrastructure – DEGESE Brochure V2 (A4 showcase)</title>
+<title>Digitising Road Infrastructure – DEGESE Brochure V2 (A4 showcase)</title>
 <link rel="stylesheet" href="../assets/brochure.css">
 <style>
   @page { size: A4; margin: 0; }
@@ -13,9 +13,16 @@
   .a4-title-panel h1 { margin: 0; width: 336px; font-weight: 600; font-size: 32px; line-height: 38px; }
   .a4-title-panel .sub { margin-top: 8px; font-size: 11px; line-height: 16px; color: var(--ice); white-space: nowrap; }
   .a4-title-panel .intro { margin-top: 16px; width: 336px; font-size: 9.5px; line-height: 15px; }
+  .a4-title-panel .intro--next { margin-top: 8px; }
+  .stats { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.35); padding-top: 14px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .stat strong { display: block; font-weight: 600; font-size: 28px; line-height: 32px; color: #fff; }
+  .stat p { margin-top: 2px; font-size: 9px; line-height: 13px; color: #fff; }
+  .stats-source { margin-top: 8px; font-size: 7px; line-height: 10px; color: var(--ice); }
+  .cover-photo { position: absolute; left: 0; top: 0; width: 595px; height: 300px; overflow: hidden; }
+  .cover-photo img { position: absolute; left: -60px; top: -90px; width: 800px; height: auto; max-width: none; }
   .caption { position: absolute; left: 454px; top: 280px; font-size: 7px; line-height: 10px; color: #fff; text-shadow: 0 0 4px rgba(0,0,0,.5); white-space: nowrap; }
 
-  .practice { position: absolute; left: 32px; top: 455px; width: 531px; display: flex; flex-direction: column; }
+  .practice { position: absolute; left: 32px; top: 444px; width: 531px; display: flex; flex-direction: column; }
   .practice h2 { margin: 0 0 10px; font-weight: 700; font-size: 15px; line-height: 20px; color: var(--blue-mid); white-space: nowrap; }
   .practice-row { border-top: 1px solid var(--rule); padding: 7px 0; display: flex; gap: 16px; align-items: flex-start; }
   .practice-text { width: 279px; flex: none; display: flex; flex-direction: column; gap: 2px; }
@@ -24,12 +31,13 @@
   .practice-areas { width: 108px; flex: none; font-size: 8px; line-height: 12px; color: var(--blue-mid); }
 
   /* Back – nine tools + closing */
-  .closing { position: absolute; left: 0; top: 730px; width: 595px; background: var(--navy); padding: 24px 32px 28px; display: flex; gap: 28px; align-items: flex-start; }
-  .closing-msg { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; color: #fff; }
-  .closing-msg h2 { margin: 0; font-weight: 600; font-size: 17px; line-height: 22px; }
-  .closing-msg p { font-size: 9.5px; line-height: 15px; }
-  .closing-contact { flex: none; display: flex; flex-direction: column; gap: 1px; font-size: 9.5px; line-height: 14px; white-space: nowrap; color: var(--ice); }
-  .closing-contact strong { font-weight: 700; color: #fff; }
+  .a4-topic .workflow { font-size: 10.5px; line-height: 16.5px; }
+  .a4-topic .ref { font-size: 9px; line-height: 13px; }
+  .closing { position: absolute; left: 0; bottom: 0; width: 595px; background: var(--navy); padding: 24px 32px; color: #fff; }
+  .closing-contact { display: flex; gap: 28px; align-items: center; }
+  .contact-col { display: flex; flex-direction: column; font-size: 9px; line-height: 13.5px; white-space: nowrap; color: var(--ice); }
+  .contact-col strong { font-weight: 700; color: #fff; }
+  .contact-col .hi { color: #fff; }
 </style>
 </head>
 <body>
@@ -39,11 +47,17 @@
   <!-- Front: Brochure A4 (showcase) — Page 4 -->
   <div class="sheet" data-max-scale="1.6">
     <section class="page page--a4" aria-label="Front">
-      <img class="abs cover" style="left:0;top:0;width:595px;height:300px" src="../assets/images/photo-norderelbbruecke.jpg" alt="Aerial view of the Norderelbbrücke on the A 1 (visualisation)">
-      <div class="a4-title-panel" style="top:150px">
-        <h1>Digitizing Road Infrastructure</h1>
-        <p class="sub">An Exclusive Research Conducted by SELISE</p>
-        <p class="intro">In road construction, time, cost and quality depend on more than the building work itself. Research points to early planning, timely land acquisition, reliable information and consistent control of contracts, quality and risk. This brochure therefore presents nine digital tools for these areas, from first planning to handover. Each entry begins with a research finding, describes the tool that responds to it and names related work by SELISE. All nine work alongside the systems already in use at DEGES.</p>
+      <div class="cover-photo"><img src="../assets/images/photo-norderelbbruecke.jpg" alt="Aerial view of the Norderelbbrücke on the A 1 (visualisation)"></div>
+      <div class="a4-title-panel" style="top:40px">
+        <h1>Digitising Road Infrastructure</h1>
+        <p class="sub">From first planning to project completion</p>
+        <p class="intro">The success of a road project depends on more than construction itself. It also requires early planning, reliable information and consistent control of contracts, site activity, quality and risk.</p>
+        <p class="intro intro--next">SELISE brings digital experience from construction, infrastructure and industry to each of these areas.</p>
+        <div class="stats">
+          <div class="stat"><strong>57%</strong><p>average schedule overrun on major European projects</p></div>
+          <div class="stat"><strong>38%</strong><p>of contract value tied up in claims and disputes</p></div>
+        </div>
+        <p class="stats-source">Source: HKA, CRUX Insight, Ninth Annual Report, 2026</p>
       </div>
 
       <div class="practice">
@@ -51,7 +65,7 @@
         <div class="practice-row">
           <div class="logo logo--sm"><div class="klax"><img class="klax__mark" src="../assets/images/logo-klax.svg" alt="KLAX!"><span class="klax__divider"><img src="../assets/images/logo-klax-divider.svg" alt=""></span><span class="klax__tag">Business AI. Simplified.</span></div></div>
           <div class="practice-text"><strong>KLAX AI</strong><span>SELISE's AI product. It answers questions from an organisation's own documents and cites its sources, on websites and other channels. For internal teams, answers link to the exact page of the source document.</span></div>
-          <p class="practice-areas">Public Communication<br>Tender and Award</p>
+          <p class="practice-areas">Public Communication<br>AI-Assisted Project Office</p>
         </div>
         <div class="practice-row">
           <div class="logo logo--sm"><div class="amberg"><img src="../assets/images/logo-amberg-loglay.svg" alt="Amberg Loglay"></div></div>
@@ -59,19 +73,24 @@
           <p class="practice-areas">Project Planning<br>Quality and Acceptance</p>
         </div>
         <div class="practice-row">
-          <div class="logo logo--sm"><div class="rq">Risk &amp; Quality<br>Systems AG</div></div>
-          <div class="practice-text"><strong>Risk &amp; Quality Systems AG</strong><span>Document control with version history, separate reviewers and electronic signatures; approval and signing workflows for reports and forms; a risk register with a probability and impact matrix, owners and linked measures.</span></div>
-          <p class="practice-areas">Documents and Approvals<br>Contracts and Invoices<br>Risk Management</p>
+          <div class="logo logo--sm"><img class="bg-logo" src="../assets/images/logo-bg.png" alt="BG Ingénieurs Conseils"></div>
+          <div class="practice-text"><strong>BG Ingénieurs Conseils</strong><span>A mobile tool for auditing construction sites and materials.</span></div>
+          <p class="practice-areas">Quality and Acceptance</p>
         </div>
         <div class="practice-row">
-          <div class="logo logo--sm"><img class="service7000" src="../assets/images/logo-service-7000.svg" alt="Service 7000"></div>
-          <div class="practice-text"><strong>Service 7000</strong><span>A redesigned online portal where property managers submit requests and follow each case to completion.</span></div>
-          <p class="practice-areas">Land Acquisition</p>
+          <div class="logo logo--sm"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
+          <div class="practice-text"><strong>Risk &amp; Quality Systems AG</strong><span>Document control with version history and multi-stage reviewer workflows; a step-by-step process that takes documents from internal approval to digital signature; a risk register with a probability and impact matrix, designated owners and linked measures.</span></div>
+          <p class="practice-areas">Documents and Approvals<br>Tender and Bid Management<br>Risk Management</p>
+        </div>
+        <div class="practice-row">
+          <div class="logo logo--sm logo--partners"><img class="blpa" src="../assets/images/logo-blpa.png" alt="Bangladesh Land Port Authority"><img class="world-bank" src="../assets/images/logo-world-bank.png" alt="The World Bank"></div>
+          <div class="practice-text"><strong>Bangladesh Land Port Authority</strong><span>A real-time border management system, in development, that tracks vehicles, cargo and payments from entry to exit gate.</span></div>
+          <p class="practice-areas">Site Monitoring</p>
         </div>
         <div class="practice-row">
           <div class="logo logo--sm"><div class="osm"><div class="osm__mark"><div class="osm__img"><img src="../assets/images/logo-osm-thome-mark.png" alt=""></div></div><span class="osm__name">OSM Thome</span></div></div>
-          <div class="practice-text"><strong>OSM Thome</strong><span>The data of OSM and Thome combined into one central dashboard for unified decision-making.</span></div>
-          <p class="practice-areas">Project Portfolio Management</p>
+          <div class="practice-text"><strong>OSM Thome</strong><span>The data of two merged shipping companies in one central dashboard.</span></div>
+          <p class="practice-areas">Portfolio Management</p>
         </div>
       </div>
 
@@ -84,81 +103,69 @@
   <!-- Back: Brochure A4 (showcase) — Page 3 -->
   <div class="sheet" data-max-scale="1.6">
     <section class="page page--a4" aria-label="Back">
-      <div class="a4-topics" style="top:30px;--divider-pad:12px">
+      <div class="a4-topics" style="top:38px;--divider-pad:20px">
         <div class="a4-row">
           <article class="a4-topic">
             <h3>Project Planning</h3>
-            <p class="finding">The Federal Ministry of Transport's reform commission on major projects (2015) calls for intensive planning with digital methods and for planning to be complete before construction begins.</p>
-            <p class="workflow">A map-based workspace supports this by comparing route options by cost, land requirement and environmental impact, using geodata from DEGES-GeO. An integrated schedule links sections, construction phases, approvals and land acquisition.</p>
+            <p class="workflow">The planning cockpit maps and compares route variants by cost, land requirement, environmental impact and CO₂ emissions. It brings BIM models, DEGES-GeO data, schedules, approvals, land acquisition and project contacts together in one system.</p>
             <p class="ref">SELISE work: Amberg Loglay</p>
           </article>
           <article class="a4-topic">
             <h3>Documents and Approvals</h3>
-            <p class="finding">According to a Gartner survey (2023), 47 percent of digital workers struggle to find the information they need to do their jobs. For German infrastructure construction, Fraunhofer IESE (2023) identified data exchange and data quality as the main technical challenges.</p>
-            <p class="workflow">A centralized workspace gives all parties the same documents and 3D models, with versions, access rights and a full change log. Reviewers, comments, tasks and plan approval conditions are tracked alongside each document.</p>
+            <p class="workflow">The document workspace supports model-based reviews and manages plans, IFC models and comments with version control, access rights and a full change log. It also tracks plan approval conditions from start to finish.</p>
             <p class="ref">SELISE work: Risk &amp; Quality Systems AG</p>
           </article>
           <article class="a4-topic">
             <h3>Public Communication</h3>
-            <p class="finding">Gartner (2026) predicts that by 2029, 70 percent of government agencies will require explainable AI and human oversight for automated decisions affecting citizen services.</p>
-            <p class="workflow">A public query portal follows this principle: residents and municipalities submit their questions online, AI drafts replies from project documents, and staff review each one before it is sent. Project information is published in the same place, and formal objections are forwarded to the existing objection management system.</p>
+            <p class="workflow">KLAX AI drafts replies to public enquiries directly from project documents, with sources cited, for staff to approve. Formal objections go straight to the existing objection management system.</p>
             <p class="ref">SELISE work: KLAX AI</p>
           </article>
         </div>
         <div class="a4-divider"></div>
         <div class="a4-row">
           <article class="a4-topic">
-            <h3>Land Acquisition</h3>
-            <p class="finding">The Federal Ministry of Transport's expert forum on faster planning (2017) concluded that large road projects need to begin land acquisition very early.</p>
-            <p class="workflow">A digital land register supports an early start by identifying affected plots from DEGES-GeO and keeping offers, agreements and deadlines in one file per plot. Owners follow their case online, and agreed compensation is sent to SAP for payment.</p>
-            <p class="ref">SELISE work: Service 7000</p>
+            <h3>Tender and Bid Management</h3>
+            <p class="workflow">From internal approval to award, the tender portal guides procedures step by step, uniting BIM models, bills of quantities and bidder questions. It then tracks change orders to digital signature, complementing the Digitaler Nachtrag, and checks invoices against iTWO data before payment in SAP.</p>
+            <p class="ref">SELISE work: Risk &amp; Quality Systems AG</p>
           </article>
           <article class="a4-topic">
-            <h3>Tender and Award</h3>
-            <p class="finding">The Institut für Mittelstandsforschung in Bonn (2024) recommends a fully digital tender process with standardized steps to make participation easier for construction companies.</p>
-            <p class="workflow">A back-office portal provides this structure for templates, internal approvals, bidder questions, evaluation and award. It takes prices from iTWO and publishes documents through the existing tender platform.</p>
+            <h3>AI-Assisted Project Office</h3>
+            <p class="workflow">The project office brings tasks, approvals and records together in one place. KLAX agents use the DEGES knowledge base to answer questions, draft documents and find similar past cases, with direct links to the source.</p>
             <p class="ref">SELISE work: KLAX AI</p>
           </article>
           <article class="a4-topic">
-            <h3>Contracts and Invoices</h3>
-            <p class="finding">In its analysis of European construction projects, the consultancy HKA (2026) found that claims and disputes amounted to 43.9 percent of contract value on projects due for completion from 2020 onwards.</p>
-            <p class="workflow">A digital contract file documents every change from the start, guiding change orders from submission to signature and including those from the Digitaler Nachtrag. Invoices are checked against contracts and quantities in iTWO, then released for payment in SAP.</p>
-            <p class="ref">SELISE work: Risk &amp; Quality Systems AG</p>
+            <h3>Site Monitoring</h3>
+            <p class="workflow">On site, the logistics tracker monitors vehicles, deliveries and materials from arrival to departure. Delivery notes, photos and daily reports are automatically recorded with time and location in the digital site diary.</p>
+            <p class="ref">SELISE work: Bangladesh Land Port Authority</p>
           </article>
         </div>
         <div class="a4-divider"></div>
         <div class="a4-row">
           <article class="a4-topic">
             <h3>Quality and Acceptance</h3>
-            <p class="finding">A study for the German standards institute DIN (2019) puts the cost of construction errors at up to 11 percent of Germany's construction volume, or around EUR 44 billion per year.</p>
-            <p class="workflow">A mobile audit tool helps detect errors early through standardized checklists for mandatory audits and material tests on site. Findings are tracked until corrected, and all records are compiled for acceptance and handover.</p>
-            <p class="ref">SELISE work: Amberg Loglay</p>
+            <p class="workflow">The auditing app guides inspectors through on-site checklists and material tests. It links defects, test certificates and acceptance records directly to the digital model, ready for handover and the digital twin.</p>
+            <p class="ref">SELISE work: BG Ingénieurs Conseils, Amberg Loglay</p>
           </article>
           <article class="a4-topic">
             <h3>Risk Management</h3>
-            <p class="finding">The German government's action plan for major projects (2015) includes risk management among its central measures.</p>
-            <p class="workflow">A central risk register puts this into practice by assessing risks by probability and impact, and assigning measures and responsible persons. A risk matrix shows the situation for each project and the entire portfolio.</p>
+            <p class="workflow">Across every project, the risk register scores risks by probability and impact, assigns clear ownership and monitors countermeasures. A live risk matrix highlights the top priorities.</p>
             <p class="ref">SELISE work: Risk &amp; Quality Systems AG</p>
           </article>
           <article class="a4-topic">
-            <h3>Project Portfolio Management</h3>
-            <p class="finding">According to McKinsey, capital projects regularly exceed their budgets and schedules by 30 to 45 percent, and transparency is the starting point for improvement.</p>
-            <p class="workflow">A map-based dashboard provides this overview by displaying costs from SAP, schedules and progress for all projects. It highlights deviations, forecasts completion dates and generates reports for management and shareholders.</p>
+            <h3>Portfolio Management</h3>
+            <p class="workflow">One dashboard compares all projects against the same KPIs, combining SAP costs with forecast completion dates. It flags budget and schedule risks early and generates reports for management and shareholders.</p>
             <p class="ref">SELISE work: OSM Thome</p>
           </article>
         </div>
       </div>
 
       <div class="closing">
-        <div class="closing-msg">
-          <h2>Start with one tool, grow into the platform.</h2>
-          <p>All nine tools work alongside the systems already in use at DEGES. We suggest a short workshop with your project teams to choose a first tool and a pilot project.</p>
-        </div>
         <div class="closing-contact">
-          <strong>[Contact name]</strong>
-          <span>[Title], SELISE</span>
-          <span>[email@selise.ch]</span>
-          <span>[+00 000 000 000]</span>
+          <div class="logo-selise" style="width:66.602px;height:30px;margin-left:-.6px">
+            <img src="../assets/images/logo-selise-white.svg" alt="SELISE" style="left:2.91px;top:2.4px;width:58.632px;height:25.077px">
+          </div>
+          <div class="contact-col"><strong>SELISE Group AG</strong><span>The Circle 37, 8058 Zürich-Flughafen, Switzerland</span></div>
+          <div class="contact-col"><span class="hi">+41 44 805 80 44</span><span>selisegroup.com</span></div>
         </div>
       </div>
     </section>
