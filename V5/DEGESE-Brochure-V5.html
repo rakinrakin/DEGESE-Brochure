@@ -61,9 +61,10 @@
   .v5-col-top .label { font-weight: 700; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
   .v5-col h2 { position: absolute; left: 0; top: 136px; margin: 0; font-weight: 700; font-size: 60px; line-height: 68px; color: var(--head); }
   .v5-list { position: absolute; left: 0; right: 0; top: 238px; margin: 0; padding: 0; list-style: none; }
-  .v5-list li { display: grid; grid-template-columns: 92px 1fr 330px; column-gap: 36px; padding: 22px 0 24px; border-top: 1px solid var(--line); }
+  .v5-list li { display: grid; grid-template-columns: 34px 1fr 330px; column-gap: 36px; padding: 22px 0 24px; border-top: 1px solid var(--line); }
   .v5-list li:last-child { border-bottom: 1px solid var(--line); }
-  .v5-list .n { font-weight: 400; font-size: 54px; line-height: 54px; color: var(--accent); }
+  /* Small chevron marker in place of 01/02/03 (same shape as the photo notch) */
+  .v5-list .n { width: 30px; height: 30px; margin-top: 1px; font-size: 0; background: var(--accent); clip-path: polygon(0 0, 46% 0, 100% 50%, 46% 100%, 0 100%, 54% 50%); }
   .v5-list h3 { margin: 0 0 8px; font-weight: 700; font-size: 25px; line-height: 31px; color: var(--title); }
   .v5-list .body { font-size: 17.5px; line-height: 26px; color: var(--text); }
   .v5-ref { padding-top: 5px; display: flex; flex-direction: column; gap: 12px; }
@@ -163,7 +164,7 @@
         <h2>Planning and approval</h2>
         <ol class="v5-list">
           <li>
-            <span class="n">01</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Project Planning</h3><p class="body">The planning cockpit maps and compares route variants by cost, land requirement, environmental impact and CO₂ emissions. It brings BIM models, DEGES-GeO data, schedules, approvals, land acquisition and project contacts together in one system.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><div class="amberg"><img src="../assets/images/logo-amberg-loglay.svg" alt="Amberg Loglay"></div></div>
@@ -171,7 +172,7 @@
             </div>
           </li>
           <li>
-            <span class="n">02</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Documents and Approvals</h3><p class="body">The document workspace supports model-based reviews and manages plans, IFC models and comments with version control, access rights and a full change log. It also tracks plan approval conditions from start to finish.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
@@ -179,7 +180,7 @@
             </div>
           </li>
           <li>
-            <span class="n">03</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Public Communication</h3><p class="body">KLAX AI drafts replies to public enquiries directly from project documents, with sources cited, for staff to approve. Formal objections go straight to the existing objection management system.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><div class="klax"><img class="klax__mark" src="../assets/images/logo-klax.svg" alt="KLAX!"><span class="klax__divider"><img src="../assets/images/logo-klax-divider.svg" alt=""></span><span class="klax__tag">Business AI. Simplified.</span></div></div>
@@ -211,7 +212,7 @@
         <h2>Tender and construction</h2>
         <ol class="v5-list">
           <li>
-            <span class="n">01</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Tender and Bid Management</h3><p class="body">From internal approval to award, the tender portal guides procedures step by step, uniting BIM models, bills of quantities and bidder questions. It then tracks change orders to digital signature, complementing the Digitaler Nachtrag, and checks invoices against iTWO data before payment in SAP.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
@@ -219,7 +220,7 @@
             </div>
           </li>
           <li>
-            <span class="n">02</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>AI-Assisted Project Office</h3><p class="body">The project office brings tasks, approvals and records together in one place. KLAX agents use the DEGES knowledge base to answer questions, draft documents and find similar past cases, with direct links to the source.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><div class="klax"><img class="klax__mark" src="../assets/images/logo-klax.svg" alt="KLAX!"><span class="klax__divider"><img src="../assets/images/logo-klax-divider.svg" alt=""></span><span class="klax__tag">Business AI. Simplified.</span></div></div>
@@ -227,7 +228,7 @@
             </div>
           </li>
           <li>
-            <span class="n">03</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Site Monitoring</h3><p class="body">On site, the logistics tracker monitors vehicles, deliveries and materials from arrival to departure. Delivery notes, photos and daily reports are automatically recorded with time and location in the digital site diary.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg logo--partners"><img class="blpa" src="../assets/images/logo-blpa.png" alt="Bangladesh Land Port Authority"><img class="world-bank" src="../assets/images/logo-world-bank.png" alt="The World Bank"></div>
@@ -259,7 +260,7 @@
         <h2>Acceptance and control</h2>
         <ol class="v5-list">
           <li>
-            <span class="n">01</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Quality and Acceptance</h3><p class="body">The auditing app guides inspectors through on-site checklists and material tests. It links defects, test certificates and acceptance records directly to the digital model, ready for handover and the digital twin.</p></div>
             <div class="v5-ref">
               <div class="logo-stack"><div class="logo logo--lg"><img class="bg-logo" src="../assets/images/logo-bg.png" alt="BG Ingénieurs Conseils"></div><div class="logo logo--lg"><div class="amberg"><img src="../assets/images/logo-amberg-loglay.svg" alt="Amberg Loglay"></div></div></div>
@@ -267,7 +268,7 @@
             </div>
           </li>
           <li>
-            <span class="n">02</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Risk Management</h3><p class="body">Across every project, the risk register scores risks by probability and impact, assigns clear ownership and monitors countermeasures. A live risk matrix highlights the top priorities.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><img class="riqs" src="../assets/images/logo-riqs.png" alt="RiQS – Risk &amp; Quality Systems AG"></div>
@@ -275,7 +276,7 @@
             </div>
           </li>
           <li>
-            <span class="n">03</span>
+            <span class="n" aria-hidden="true"></span>
             <div><h3>Portfolio Management</h3><p class="body">One dashboard compares all projects against the same KPIs, combining SAP costs with forecast completion dates. It flags budget and schedule risks early and generates reports for management and shareholders.</p></div>
             <div class="v5-ref">
               <div class="logo logo--lg"><div class="osm"><div class="osm__mark"><div class="osm__img"><img src="../assets/images/logo-osm-thome-mark.png" alt=""></div></div><span class="osm__name">OSM Thome</span></div></div>
