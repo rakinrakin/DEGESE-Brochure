@@ -1,20 +1,27 @@
 # DEGESE Brochure: *Digitising Road Infrastructure*
 
-Three design versions of the SELISE × DEGES brochure, exported from Figma ([Sketch Book, Page 19](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=647-444)).
+Four design versions of the SELISE × DEGES brochure, exported from Figma ([Sketch Book, Page 19](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=647-444); V4 from [Page 20](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=684-981)).
 
 | Version | Format | Pages | PDF | HTML |
 |---|---|---|---|---|
 | **V1** | 16:9 (1920 × 1080) | Front: cover + intro · Back: nine topics | [PDF](V1/DEGESE-Brochure-V1.pdf) | [HTML](V1/DEGESE-Brochure-V1.html) |
 | **V2** | A4 (595 × 842 pt) | Front: cover + SELISE in practice · Back: nine topics + contact | [PDF](V2/DEGESE-Brochure-V2.pdf) | [HTML](V2/DEGESE-Brochure-V2.html) |
 | **V3** | A4 (595 × 842 pt) | Front: cover + first three topics · Back: remaining topics + contact | [PDF](V3/DEGESE-Brochure-V3.pdf) | [HTML](V3/DEGESE-Brochure-V3.html) |
+| **V4** | A4 (595 × 842 pt) | 8 pages: cover, introduction, SELISE in practice with client logos, nine topics, SELISE Group at a glance + contact | [PDF](V4/DEGESE-Brochure-V4.pdf) | [HTML](V4/DEGESE-Brochure-V4.html) |
 
-Each version folder holds:
+V1–V3 folders hold:
 
 - `DEGESE-Brochure-V*.pdf`: both pages as a vector PDF, printed from the HTML with headless Chrome
 - `DEGESE-Brochure-V*.html`: the two pages as HTML/CSS with real, selectable text (the source of the PDF and PNGs)
 - `V*-front.png`, `V*-back.png`: full-resolution images of each page
 
-The `previews/` folder has one image per version showing both pages together.
+V4 is exported straight from the Figma frames, so it matches the design exactly:
+
+- `DEGESE-Brochure-V4.pdf`: the eight pages at A4, each a 216 dpi image of the Figma frame with an invisible text layer, so the text can be searched and copied
+- `DEGESE-Brochure-V4.html`: the same pages in the shared viewer, with the copy as a selectable text layer over each page image
+- `V4-page-1.jpg` … `V4-page-8.jpg`: each page at 1785 × 2526 px
+
+The `previews/` folder has one image per version showing all its pages together.
 
 ## Changes since the Figma export
 
@@ -49,6 +56,12 @@ To view, open `index.html` (tabs for V1, V2, V3) or any version's HTML file in a
 
 ![V3 preview](previews/V3-preview.png)
 
+## V4: A4, 8 pages
+
+![V4 preview](previews/V4-preview.png)
+
+V4 adds an "Our Clients" logo grid to *SELISE in Practice*, each client's logo on its reference, a *SELISE Group at a glance* page (key figures, offices, ISO 27001 / ISO 9001 / GDPR) and a closing panel with the SELISE Group AG contact details.
+
 ## Source frames in Figma
 
 | Version | Front | Back |
@@ -56,3 +69,4 @@ To view, open `index.html` (tabs for V1, V2, V3) or any version's HTML file in a
 | V1 | Brochure 16:9 — Page 3 (refined) `663:1551` | Brochure 16:9 — Page 4 (refined) `663:1562` |
 | V2 | Brochure A4 (showcase) — Page 4 `663:1465` | Brochure A4 (showcase) — Page 3 `663:1438` |
 | V3 | Brochure A4 — Page 5 `663:1586` | Brochure A4 — Page 6 `663:1603` |
+| V4 | Sketch Book, Page 20: `A4 - 8`, `A4 - 10`, `A4 - 11`, `A4 - 12`, `A4 - 13`, `A4 - 14`, `A4 - 15`, `A4 - 16` (8 pages, in that order) | |
