@@ -1,6 +1,6 @@
 # DEGESE Brochure: *Digitising Road Infrastructure*
 
-Four design versions of the SELISE × DEGES brochure, exported from Figma ([Sketch Book, Page 19](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=647-444); V4 from [Page 20](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=684-981)).
+Five design versions of the SELISE × DEGES brochure, exported from Figma ([Sketch Book, Page 19](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=647-444); V4 and V5 from [Page 20](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=684-981)).
 
 | Version | Format | Pages | PDF | HTML |
 |---|---|---|---|---|
@@ -8,6 +8,7 @@ Four design versions of the SELISE × DEGES brochure, exported from Figma ([Sket
 | **V2** | A4 (595 × 842 pt) | Front: cover + SELISE in practice · Back: nine topics + contact | [PDF](V2/DEGESE-Brochure-V2.pdf) | [HTML](V2/DEGESE-Brochure-V2.html) |
 | **V3** | A4 (595 × 842 pt) | Front: cover + first three topics · Back: remaining topics + contact | [PDF](V3/DEGESE-Brochure-V3.pdf) | [HTML](V3/DEGESE-Brochure-V3.html) |
 | **V4** | A4 (595 × 842 pt) | 8 pages: cover, introduction, SELISE in practice with client logos, nine topics, SELISE Group at a glance + contact | [PDF](V4/DEGESE-Brochure-V4.pdf) | [HTML](V4/DEGESE-Brochure-V4.html) |
+| **V5** | A4 (595 × 842 pt) | 8 pages in a quadrant layout: half-page DEGES project photos, the same content as V4, a reworked *at a glance* page | [PDF](V5/DEGESE-Brochure-V5.pdf) | [HTML](V5/DEGESE-Brochure-V5.html) |
 
 V1–V3 folders hold:
 
@@ -15,11 +16,13 @@ V1–V3 folders hold:
 - `DEGESE-Brochure-V*.html`: the two pages as HTML/CSS with real, selectable text (the source of the PDF and PNGs)
 - `V*-front.png`, `V*-back.png`: full-resolution images of each page
 
-V4 is exported straight from the Figma frames, so it matches the design exactly:
+V4 and V5 are exported straight from the Figma frames, so they match the design exactly:
 
 - `DEGESE-Brochure-V4.pdf`: the eight pages at A4, each a 216 dpi image of the Figma frame with an invisible text layer, so the text can be searched and copied
 - `DEGESE-Brochure-V4.html`: the same pages in the shared viewer, with the copy as a selectable text layer over each page image
 - `V4-page-1.jpg` … `V4-page-8.jpg`: each page at 1785 × 2526 px
+
+V5 follows the same pattern: `DEGESE-Brochure-V5.pdf`, `DEGESE-Brochure-V5.html` and `V5-page-1.jpg` … `V5-page-8.jpg`.
 
 The `previews/` folder has one image per version showing all its pages together.
 
@@ -42,7 +45,7 @@ The HTML pages are based on the Figma frames and share `assets/`:
 - `assets/images/`: photos (JPEG) and logos (SVG, exported from Figma)
 - `assets/fonts/`: Lato 2.0 and Poppins (both SIL Open Font License); Lato SemiBold isn't on Google Fonts, so the fonts are bundled
 
-To view, open `index.html` (tabs for V1, V2, V3) or any version's HTML file in a browser. If you open it straight from disk, keep the whole repo folder together so the `../assets` paths resolve. **Print / Save as PDF** gives one design page per sheet: 16:9 for V1, A4 for V2 and V3. In Chrome, turn on *Background graphics* in the print dialog.
+To view, open `index.html` (tabs for each version) or any version's HTML file in a browser. If you open it straight from disk, keep the whole repo folder together so the `../assets` paths resolve. **Print / Save as PDF** gives one design page per sheet: 16:9 for V1, A4 for V2 and V3. In Chrome, turn on *Background graphics* in the print dialog.
 
 ## V1: 16:9
 
@@ -62,6 +65,12 @@ To view, open `index.html` (tabs for V1, V2, V3) or any version's HTML file in a
 
 V4 adds an "Our Clients" logo grid to *SELISE in Practice*, each client's logo on its reference, a *SELISE Group at a glance* page (key figures, offices, ISO 27001 / ISO 9001 / GDPR) and a closing panel with the SELISE Group AG contact details.
 
+## V5: A4, 8 pages, quadrant layout
+
+![V5 preview](previews/V5-preview.png)
+
+V5 keeps the V4 content and moves to a quadrant grid: each page splits into a half-page photo and two text columns. The seven photos are DEGES project images: A 3/A 4/A 59 Autobahndreieck Heumar (cover), A 49 Ohmtal-Dreieck, A 14 Elbe crossing, A 7 Rader Hochbrücke (three views) and A 7 Tunnel Altona. The *SELISE Group at a glance* page puts the intro and the ISO 27001 / ISO 9001 / GDPR badges side by side, with the four key figures in one row beneath. The page 2 photo is credited to Hajo Dietz in its source file name; check photo credits and usage rights with DEGES before print.
+
 ## Source frames in Figma
 
 | Version | Front | Back |
@@ -70,3 +79,4 @@ V4 adds an "Our Clients" logo grid to *SELISE in Practice*, each client's logo o
 | V2 | Brochure A4 (showcase) — Page 4 `663:1465` | Brochure A4 (showcase) — Page 3 `663:1438` |
 | V3 | Brochure A4 — Page 5 `663:1586` | Brochure A4 — Page 6 `663:1603` |
 | V4 | Sketch Book, Page 20: `A4 - 8`, `A4 - 10`, `A4 - 11`, `A4 - 12`, `A4 - 13`, `A4 - 14`, `A4 - 15`, `A4 - 16` (8 pages, in that order) | |
+| V5 | Sketch Book, Page 20: `01 Cover`, `02 Introduction`, `03 SELISE in Practice`, `04 Planning, Documents, Communication`, `05 Tender, Project Office`, `06 Site, Quality`, `07 Risk, Portfolio`, `08 At a Glance, Contact — option B` (8 pages, in that order) | |
