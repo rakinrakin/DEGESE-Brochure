@@ -80,3 +80,23 @@ V5 keeps the V4 content and moves to a quadrant grid: each page splits into a ha
 | V3 | Brochure A4 — Page 5 `663:1586` | Brochure A4 — Page 6 `663:1603` |
 | V4 | Sketch Book, Page 20: `A4 - 8`, `A4 - 10`, `A4 - 11`, `A4 - 12`, `A4 - 13`, `A4 - 14`, `A4 - 15`, `A4 - 16` (8 pages, in that order) | |
 | V5 | Sketch Book, Page 20: `01 Cover`, `02 Introduction`, `03 SELISE in Practice`, `04 Planning, Documents, Communication`, `05 Tender, Project Office`, `06 Site, Quality`, `07 Risk, Portfolio`, `08 At a Glance, Contact — option B` (8 pages, in that order) | |
+
+## New Concept V13: A4, 8 pages
+
+![New Concept V13 preview](previews/New-Concept-V13-preview.png)
+
+New Concept V13 is exported from the *New Concept V13* section of the Figma file ([Sketch Book, DEGES page](https://www.figma.com/design/vNBos8Uy0x1Dg1EFaSs1Xu/Sketch-Book?node-id=647-444)): eight A4 pages at 3× (1785 × 2526 px).
+
+| Page | Content |
+| --- | --- |
+| 1 | Cover: *Planning, Construction and Control*, SELISE × DEGES lockup, A40 Rhine bridge photo |
+| 2 | Logistics Planning |
+| 3 | Construction Planning & Risk Management |
+| 4 | Audits & Inspections |
+| 5 | IoT & Business Intelligence |
+| 6 | Procurement, Documentation, Communication: the three work streams in rows, SELISE Signature banner |
+| 7 | KLAX! Connects the DEGES Knowledge Base: tender management, documents and approvals, public enquiries |
+| 8 | SELISE Group at a Glance: certifications, key figures, ten offices with flag-icons flags, contact |
+
+Files: [PDF](New%20Concept_V13/DEGESE-Brochure-New-Concept_V13.pdf) · [HTML](New%20Concept_V13/DEGESE-Brochure-New-Concept_V13.html) · `New-Concept-V13-page-1.jpg` … `New-Concept-V13-page-8.jpg`. The HTML puts each Figma render under a transparent text layer, so the copy stays selectable and searchable. Flags are from [flag-icons](https://flagicons.lipis.dev/) (MIT). Check photo credits and usage rights with DEGES before print.
+

@@ -33,12 +33,13 @@
     <a href="#v3" data-v="v3">V3 <small>A4</small></a>
     <a href="#v4" data-v="v4">V4 <small>A4 · 8 pages</small></a>
     <a href="#v5" data-v="v5">V5 <small>A4 · quadrants</small></a>
+    <a href="#nc13" data-v="nc13">New Concept V13 <small>A4 · 8 pages</small></a>
   </nav>
 </header>
 <iframe id="frame" title="Brochure preview"></iframe>
 <script>
 {
-  const src = { v1: "V1/DEGESE-Brochure-V1.html", v2: "V2/DEGESE-Brochure-V2.html", v3: "V3/DEGESE-Brochure-V3.html", v4: "V4/DEGESE-Brochure-V4.html", v5: "V5/DEGESE-Brochure-V5.html" };
+  const src = { v1: "V1/DEGESE-Brochure-V1.html", v2: "V2/DEGESE-Brochure-V2.html", v3: "V3/DEGESE-Brochure-V3.html", v4: "V4/DEGESE-Brochure-V4.html", v5: "V5/DEGESE-Brochure-V5.html", nc13: "New Concept_V13/DEGESE-Brochure-New-Concept_V13.html" };
   const frame = document.getElementById("frame");
   const show = () => {
     const v = src[location.hash.slice(1)] ? location.hash.slice(1) : "v1";
